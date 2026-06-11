@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=odd-profile
+GenericName=Browser Profile Launcher
+Comment=Search and launch Chromium browser profiles
+Exec=odd-profile
+Icon=io.github.odd.OddProfile
+Terminal=false
+Categories=Utility;WebBrowser;
+Keywords=chromium;chrome;brave;profile;browser;launcher;
+StartupNotify=true
+StartupWMClass=io.github.odd.OddProfile
