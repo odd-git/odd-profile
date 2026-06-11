@@ -20,8 +20,22 @@ const APP_ID: &str = "io.github.odd.OddProfile";
 
 /// Run the GUI event loop.
 pub fn run() -> cosmic::iced::Result {
+    use cosmic::iced::core::layout::Limits;
+
+    // Fixed size (min == max). COSMIC's autotiling treats a non-resizable,
+    // fixed-size toplevel as a floating window, so the launcher pops up
+    // floating instead of being tiled into the workspace layout.
+    const W: f32 = 440.0;
+    const H: f32 = 560.0;
     let settings = Settings::default()
-        .size(Size::new(440.0, 560.0))
+        .size(Size::new(W, H))
+        .size_limits(
+            Limits::NONE
+                .min_width(W)
+                .max_width(W)
+                .min_height(H)
+                .max_height(H),
+        )
         .resizable(None);
     cosmic::app::run::<App>(settings, ())
 }
